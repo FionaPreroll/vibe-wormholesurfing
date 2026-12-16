@@ -386,7 +386,7 @@ export const en = {
   androidAppText:
     'Wormhole Surfing is also an Android app: full screen, offline, and it can update itself. Android asks once to allow installing apps from your browser.',
   androidDownload: 'Download the Android app',
-  androidRelease: 'Release page with every build',
+  androidRelease: 'Release page of the newest version',
   playingDesktopApp:
     'You are playing the desktop app for {system}. It plays offline, and looks for a new version at every start if you let it in the settings.',
   desktopBuild: 'Build {build}',
@@ -872,7 +872,7 @@ export const de: Record<MessageKey, string> = {
   androidAppText:
     'Wormhole Surfing gibt es auch als Android-App: im Vollbild, offline, und sie kann sich selbst aktualisieren. Android fragt einmal, ob dein Browser Apps installieren darf.',
   androidDownload: 'Android-App herunterladen',
-  androidRelease: 'Release-Seite mit jedem Build',
+  androidRelease: 'Release-Seite der neuesten Version',
   playingDesktopApp:
     'Du spielst die Desktop-App für {system}. Sie spielt offline und sucht bei jedem Start nach einer neuen Version, wenn du es in den Einstellungen erlaubst.',
   desktopBuild: 'Build {build}',
