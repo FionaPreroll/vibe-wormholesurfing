@@ -7,8 +7,9 @@ android {
         applicationId "io.github.fionapreroll.wormholesurfing"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        // CI sets both: the build number, and the version with build and commit (android.yml).
-        // The build number is what the app's updates compare with the release's version.json.
+        // The release workflow sets both from the tag vX.Y.Z (android-release.yml): the version, and
+        // X·10000 + Y·100 + Z as the build number, which grows with every version. The app's
+        // updates compare it with the release's version.json. Builds made by hand are 1 and "dev".
         versionCode((System.getenv("VERSION_CODE") ?: "1") as Integer)
         versionName System.getenv("VERSION_NAME") ?: "dev"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -18,24 +19,11 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    signingConfigs {
-        // The project's key, in the repository on purpose: every build, on any computer or CI
-        // runner, then signs alike, so a new APK installs over the old one, as in-app updates
-        // need, keeping the player's save. It is public, so it proves only that an APK comes
-        // from a build of this project; a Play Store release would need a secret key of its own.
-        project {
-            storeFile file("wormhole-surfing.keystore")
-            storePassword "wormholesurfing"
-            keyAlias "wormholesurfing"
-            keyPassword "wormholesurfing"
-        }
-    }
     buildTypes {
-        debug {
-            signingConfig signingConfigs.project
-        }
+        // No signing here: a release build comes out unsigned (app-release-unsigned.apk), and only
+        // the release job of android-release.yml signs it, with the key from the environment
+        // android-release, which Gradle never sees. Debug builds take Android's own debug key.
         release {
-            signingConfig signingConfigs.project
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

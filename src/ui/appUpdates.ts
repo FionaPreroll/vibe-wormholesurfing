@@ -12,8 +12,8 @@ import { APK_NAME, RELEASE_FILES } from './links'
 import { isApp } from './native'
 
 /**
- * In-app updates for the Android app, from the release "Wormhole Surfing for Android", which CI
- * replaces with every build of main: `@fionapreroll/app-updates` does the work, with the release
+ * In-app updates for the Android app, from the newest version's release, which android-release.yml
+ * publishes for every tag vX.Y.Z: `@fionapreroll/app-updates` does the work, with the release
  * named here and in capacitor.config.ts. Only in the app, and only when the player has switched
  * it on. In a browser the service worker brings new versions (see updates.ts).
  */
