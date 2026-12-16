@@ -1,0 +1,22 @@
+Flieg ein niedliches Raumschiff durch ein wirbelndes Wurmloch, such dir ein Warp-Loch aus und schau, was dahinter wartet. Ein Chibi-Mädchen im Cockpit erkundet die 3D-Welt hinter dem Loch und öffnet den Schatz, der dort liegt.
+
+<b>Der Flug</b>
+<ul>
+<li>Steuere mit dem Finger oder durch Neigen des Handys. Goldene Orbs machen dich schneller, blaue Funken bremsen dich.</li>
+<li>Je weiter du fliegst, desto seltener die Warp-Löcher: einfache, solche mit einem oder zwei Halos und die seltensten mit einer blütenförmigen Aura.</li>
+<li>Bist du zu langsam, ziehen die Löcher an dir: Der Flug endet, wo du willst, oder wo das Wurmloch will.</li>
+</ul>
+
+<b>Die Welten</b>
+<ul>
+<li>Acht Welten hinter den Löchern: die Klippen, die Lagune, der Canyon und die Höhlen, und vier seltsame Welten hinter weißen Löchern.</li>
+<li>Vierzig Schätze in fünf Seltenheiten, manchmal schillernd, gesammelt in einer Sammlung, die du teilen kannst.</li>
+</ul>
+
+<b>Außerdem</b>
+<ul>
+<li>Läuft offline, im Vollbild und quer; Controller gehen auch.</li>
+<li>Musik und Geräusche entstehen live; jedes Modell und jede Textur ist im Code gemacht.</li>
+<li>Deutsch und Englisch. Keine Werbung, kein Tracking.</li>
+<li>Exportiere deinen Spielstand als Datei und importiere ihn auf einem anderen Gerät.</li>
+</ul>

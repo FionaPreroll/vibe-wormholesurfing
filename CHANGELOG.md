@@ -51,6 +51,7 @@ All changes players can notice are listed here. The format follows [Keep a Chang
 
 ### Changed
 
+- The Android app comes out with each new version of the game, no longer with every change, and the app's update check offers those versions. The about page links the release page of the newest version.
 - The ship meets orbs and sparks with the tip of its nose, where you see it touch them, instead of with its middle. The hitbox moves with the nose as the ship turns and climbs. Warp holes still take the ship by its middle, so they are a little easier to steer clear of. To meet orbs and sparks with the ship's middle again, switch off "Ship's hitbox for orbs and sparks at the tip of its nose" under Controls in the settings.
 - The about page tells the Android app apart from the web app a browser installed: the app names its version and how it looks for updates, the web app says how it updates and, on Android, offers the Android app too.
 - In a ride, the ship and the girl are a little see-through, so what comes toward you shows through them where they sit in the middle of the screen. On the title screen they show whole.

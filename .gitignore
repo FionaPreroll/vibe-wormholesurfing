@@ -8,3 +8,7 @@ coverage/
 soak-report/
 *.log
 .DS_Store
+# Signing keys never go into the repository.
+*.jks
+*.keystore
+*.p12

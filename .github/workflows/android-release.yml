@@ -1,0 +1,219 @@
+# The Android app's releases, after the release standard of the F-Droid repo FionaPreroll/fdroid
+# (docs/app-release-standard.md there; this file follows its templates/android-release.yml).
+# Only a version tag vX.Y.Z releases: one GitHub release per version, marked latest, with
+# wormhole-surfing.apk and version.json, which the app's own updates read
+# (releases/latest/download/, see src/ui/links.ts) and the F-Droid repo collects.
+#
+# Two jobs:
+#   build    builds an UNSIGNED release APK from the tag. It never sees the signing key, so
+#            nothing from the repository (Gradle, plugins, npm packages) can read it.
+#   release  runs in the environment android-release, which holds the key. It checks out
+#            nothing and runs no code from the repository: it checks that the tag is on main,
+#            signs with apksigner from the runner's Android SDK, checks that the APK carries the
+#            expected certificate, publishes the release and notifies the F-Droid repo.
+#
+# This workflow deliberately has no pull_request trigger, and never uses pull_request_target or
+# workflow_run: pull requests are built and tested by CI (ci.yml), which has no access to the
+# environment. What keeps the key safe is the environment's deployment rule (only main and the
+# tags v*, which a tag ruleset lets only the owner create), not the `if:` below.
+#
+# Needs in this repository:
+#   environment android-release, with deployment branches and tags "Selected branches and tags":
+#   the branch main and the tag pattern v*, and in it (never as repository secrets) the secrets
+#     ANDROID_KEYSTORE_BASE64    the app's keystore (PKCS12), base64
+#     ANDROID_KEYSTORE_PASSWORD  its password (also the key's password)
+#     ANDROID_KEY_ALIAS          the key's alias
+#     FDROID_DISPATCH_TOKEN      optional: tells the F-Droid repo at once (else within the hour)
+#   and the variable
+#     ANDROID_SIGNER_SHA256      SHA-256 of the signing certificate, lowercase hex without colons
+name: Android release
+
+on:
+  push:
+    tags: ["v*"]
+  # To run a release again: choose the tag under "Use workflow from".
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The file name the app's updates, the README's link and apps.yml in the F-Droid repo expect.
+  APK_NAME: wormhole-surfing.apk
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      code: ${{ steps.version.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The build tools need no token; none is left in .git/config.
+          persist-credentials: false
+      # A tampered gradle-wrapper.jar would run in this job and end up in the APK that the
+      # release job signs.
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      # The version comes from the tag, which must match package.json and have its section in
+      # CHANGELOG.md (see "Changelog and versions" in the README). versionCode is
+      # MAJOR·10000 + MINOR·100 + PATCH, so it grows with every version; it must stay above 88,
+      # the last build of the release android-latest, which every build of main replaced.
+      - name: Version from the tag
+        id: version
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          [[ "$GITHUB_REF" =~ ^refs/tags/v(0|[1-9][0-9]*)\.(0|[1-9][0-9]?)\.(0|[1-9][0-9]?)$ ]] \
+            || fail "Android releases come from tags vX.Y.Z only (MINOR and PATCH below 100), not $GITHUB_REF"
+          major="${BASH_REMATCH[1]}" minor="${BASH_REMATCH[2]}" patch="${BASH_REMATCH[3]}"
+          version="$major.$minor.$patch"
+          package="$(node -p "require('./package.json').version")"
+          [ "$package" = "$version" ] || fail "package.json has version $package, the tag $GITHUB_REF_NAME"
+          code=$((major * 10000 + minor * 100 + patch))
+          [ "$code" -ge 100 ] || fail "versionCode $code is not above the builds of android-latest"
+          # The version's section of the changelog, without its heading, as the release notes.
+          awk -v head="## [$version]" '
+            index($0, head) == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || fail "CHANGELOG.md has no section ## [$version]"
+          echo "Version $version, versionCode $code"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm android:sync
+
+      # The release build type has NO signingConfig, so Gradle writes app-release-unsigned.apk.
+      - name: Build the unsigned release APK
+        working-directory: android
+        env:
+          VERSION_CODE: ${{ steps.version.outputs.code }}
+          VERSION_NAME: ${{ steps.version.outputs.version }}
+        run: |
+          ./gradlew assembleRelease --no-daemon
+          mv app/build/outputs/apk/release/app-release-unsigned.apk "$GITHUB_WORKSPACE/unsigned.apk"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-apk
+          path: |
+            unsigned.apk
+            notes.md
+          retention-days: 7
+          if-no-files-found: error
+
+  release:
+    needs: build
+    # Only a convenience: the environment's deployment rule is what enforces it.
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: android-release
+    permissions:
+      contents: write
+    concurrency:
+      group: android-release
+      cancel-in-progress: false
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      VERSION_CODE: ${{ needs.build.outputs.code }}
+    steps:
+      # A version is made from main: a tag on a commit that main does not hold releases nothing.
+      - name: Check that the tag is on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          status="$(gh api "repos/$GH_REPO/compare/main...$GITHUB_SHA" --jq .status)"
+          echo "The tag's commit against main: $status"
+          [ "$status" = identical ] || [ "$status" = behind ] \
+            || { echo "::error::$GITHUB_REF_NAME ($GITHUB_SHA) is not on main"; exit 1; }
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unsigned-apk
+
+      - name: Sign
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          [ -n "$KEYSTORE" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] \
+            || { echo "::error::Signing secrets missing in the environment android-release"; exit 1; }
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          ks="$RUNNER_TEMP/release.p12"
+          printf '%s' "$KEYSTORE" | base64 --decode > "$ks"
+          "$tools/apksigner" sign --ks "$ks" --ks-pass env:KEYSTORE_PASSWORD \
+            --ks-key-alias "$KEY_ALIAS" --key-pass env:KEYSTORE_PASSWORD \
+            --out "$APK_NAME" unsigned.apk
+          rm -f "$ks"
+
+      # Refuses to publish an APK signed with any other key, such as a debug key that slipped in.
+      - name: Check the signing certificate
+        env:
+          EXPECTED: ${{ vars.ANDROID_SIGNER_SHA256 }}
+        run: |
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
+          got="$("$tools/apksigner" verify --print-certs "$APK_NAME" \
+            | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
+          echo "Signed with $got"
+          [ -n "$EXPECTED" ] || { echo "::error::Variable ANDROID_SIGNER_SHA256 missing in the environment android-release"; exit 1; }
+          [ "$got" = "$EXPECTED" ] || { echo "::error::Expected $EXPECTED"; exit 1; }
+
+      # One release per version, marked latest, so that releases/latest/download/ names it.
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # What the app compares with its own versionCode to find updates (@fionapreroll/app-updates).
+          printf '{"build":%s,"commit":"%s","size":%s}\n' "$VERSION_CODE" "$GITHUB_SHA" "$(stat -c %s "$APK_NAME")" > version.json
+          # The first version from this workflow is the first with the new signing key.
+          earlier="$(gh release list --limit 1000 --json tagName --jq '.[].tagName' \
+            | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | grep -vxF "$GITHUB_REF_NAME" || true)"
+          {
+            if [ -z "$earlier" ]; then
+              echo "**New signing key.** From this version on, the Android app is signed with a new key of its own that is kept secret. Android does not install it over an older build from the release \"Wormhole Surfing for Android\" (android-latest), and the app's own update check cannot do it either: it reports that Android could not install the update. Export your save first (About or Settings → Export save), uninstall the old app, install this one and import the save again. Uninstalling deletes your treasures and settings, so do not skip the export. Later versions install over this one as usual."
+              echo
+            fi
+            cat notes.md
+            echo
+            echo "**Installing:** download \`$APK_NAME\` below and open it on your Android phone or tablet (Android 7 or newer); Android asks once to allow installing apps from that source. A newer version installs over this one and keeps your treasures and settings, and the app can look for new versions itself (Settings → App updates). Also in the F-Droid repo: https://fionapreroll.github.io/fdroid/"
+          } > release-notes.md
+          title="Wormhole Surfing $VERSION"
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$APK_NAME" version.json --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "$title" --notes-file release-notes.md --latest
+          else
+            gh release create "$GITHUB_REF_NAME" "$APK_NAME" version.json --verify-tag \
+              --title "$title" --notes-file release-notes.md --latest
+          fi
+
+      - name: Notify the F-Droid repo
+        env:
+          GH_TOKEN: ${{ secrets.FDROID_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "No FDROID_DISPATCH_TOKEN: the F-Droid repo picks the release up within the hour."
+            exit 0
+          fi
+          gh api repos/FionaPreroll/fdroid/dispatches -f event_type=app-released \
+            -f "client_payload[repo]=$GITHUB_REPOSITORY" \
+            || echo "::warning::F-Droid repo not notified"

@@ -53,10 +53,11 @@ captures/
 .idea/navEditor.xml
 
 # Keystore files
-# Keystores stay out, except the project's own, which every build signs with (app/build.gradle).
+# No keystore belongs in the repository: the release key lives only in the environment
+# android-release (see .github/workflows/android-release.yml).
 *.jks
 *.keystore
-!app/wormhole-surfing.keystore
+*.p12
 
 # External native build folder generated in Android Studio 2.2 and later
 .externalNativeBuild
