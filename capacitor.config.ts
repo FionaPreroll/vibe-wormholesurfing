@@ -14,7 +14,7 @@ const config: CapacitorConfig = {
   },
   plugins: {
     // The only releases the app's updates read and download from (@fionapreroll/app-updates).
-    AppUpdater: { releases: 'https://github.com/FionaPreroll/vibe-wormholesurfing/releases/' },
+    AppUpdater: { releases: 'https://github.com/FionaPreroll/wormholesurfing/releases/' },
   },
 }
 

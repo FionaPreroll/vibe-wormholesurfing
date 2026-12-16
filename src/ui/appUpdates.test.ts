@@ -62,7 +62,7 @@ describe('updates of the Android app', () => {
     expect(native.calls).toContainEqual({
       method: 'fetchText',
       options: {
-        url: 'https://github.com/FionaPreroll/vibe-wormholesurfing/releases/latest/download/version.json',
+        url: 'https://github.com/FionaPreroll/wormholesurfing/releases/latest/download/version.json',
       },
     })
     expect(document.querySelector('.modal.update')?.textContent).toContain(

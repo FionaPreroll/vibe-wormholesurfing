@@ -174,7 +174,7 @@ describe('downloading a newer desktop build', () => {
     desktopUpdate.value = 99
     downloadDesktopUpdate(app(async () => ({}), 'darwin', 'arm64'))
     expect(open).toHaveBeenCalledWith(
-      'https://github.com/FionaPreroll/vibe-wormholesurfing/releases/download/desktop-latest/wormhole-surfing-mac-arm64.dmg',
+      'https://github.com/FionaPreroll/wormholesurfing/releases/download/desktop-latest/wormhole-surfing-mac-arm64.dmg',
       '_blank',
     )
     expect(desktopUpdate.value).toBeUndefined()

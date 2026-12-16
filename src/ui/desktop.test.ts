@@ -17,8 +17,7 @@ function app(platform: string, arch = 'x64'): DesktopApp {
   return { platform, arch, latestBuild: async () => ({ build: 1 }), quit: () => {} }
 }
 
-const FILES =
-  'https://github.com/FionaPreroll/vibe-wormholesurfing/releases/download/desktop-latest/'
+const FILES = 'https://github.com/FionaPreroll/wormholesurfing/releases/download/desktop-latest/'
 
 describe('the desktop app', () => {
   afterEach(() => {

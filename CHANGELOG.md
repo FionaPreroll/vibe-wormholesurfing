@@ -6,7 +6,7 @@ All changes players can notice are listed here. The format follows [Keep a Chang
 
 ### Added
 
-- A desktop app for Windows, macOS and Linux: [download it](https://github.com/FionaPreroll/vibe-wormholesurfing/releases/tag/desktop-latest) as an installer or a zip for Windows, a disk image for Macs with Apple silicon or Intel, or an AppImage or archive for Linux. It plays as the website does, draws and sounds the same on all three, takes controllers, keeps your treasures in its own folder, and opens links in your browser. It is not signed yet: on Windows choose More info, then Run anyway; on a Mac, allow it once under System Settings → Privacy & Security → Open Anyway.
+- A desktop app for Windows, macOS and Linux: [download it](https://github.com/FionaPreroll/wormholesurfing/releases/tag/desktop-latest) as an installer or a zip for Windows, a disk image for Macs with Apple silicon or Intel, or an AppImage or archive for Linux. It plays as the website does, draws and sounds the same on all three, takes controllers, keeps your treasures in its own folder, and opens links in your browser. It is not signed yet: on Windows choose More info, then Run anyway; on a Mac, allow it once under System Settings → Privacy & Security → Open Anyway.
 - The desktop app tells you when a new version is out, if you let it look when it first asks, or later under Settings → App updates. Download opens the new version in your browser; it installs over the app and keeps your treasures and settings. Its about page says which system and build it is, and links the web version and every build.
 - On a computer, the website's about page offers the desktop app for your system, with how to open it the first time.
 - The first version of Wormhole Surfing: ride a cute spaceship through a swirling wormhole with a chibi girl in the cockpit. Golden orbs speed you up, blue sparks slow you down, and the farther you fly, the rarer the warp holes: plain ones, ones with one or two golden halos, and the rarest with a flower-shaped aura.
@@ -29,7 +29,7 @@ All changes players can notice are listed here. The format follows [Keep a Chang
 - The browser keeps the debug logs of your last three sessions, so a glitch can still be reported after a reload or a crash; each can be exported from the about page and the settings.
 - Report a problem straight from the debug log: on GitHub, in a bug report form with the details filled in, or by email. The log is saved as a file to attach.
 - The about page has a contact address and a link to the issue tracker, and shows how to install the game as an app in the browser, or links to the web version in the installed app.
-- An Android app: [download it](https://github.com/FionaPreroll/vibe-wormholesurfing/releases/latest/download/wormhole-surfing.apk) and open it on your phone. It plays full screen in landscape, offline, keeps the screen on while you steer by tilting, and the back button closes dialogs, pauses and goes back. Saving, exporting and sharing go through Android's own file and share dialogs. The about page of the website links to it.
+- An Android app: [download it](https://github.com/FionaPreroll/wormholesurfing/releases/latest/download/wormhole-surfing.apk) and open it on your phone. It plays full screen in landscape, offline, keeps the screen on while you steer by tilting, and the back button closes dialogs, pauses and goes back. Saving, exporting and sharing go through Android's own file and share dialogs. The about page of the website links to it.
 - The Android app can update itself: at the first start it asks whether to look for a new version at every start (off unless you say yes; you can change it in the settings, or look right away). A new version shows its size, warns on mobile data, downloads with pause and resume, and installs after Android asks you.
 - The game pauses and goes quiet when you switch to another app or tab.
 - While the 3D engine loads, a bar shows how much has arrived, how fast, how long it took and how long it should still take.
@@ -57,6 +57,7 @@ All changes players can notice are listed here. The format follows [Keep a Chang
 - On low and medium graphics, as phones and tablets use, buttons and panels are a little darker instead of frosted glass. Blurring the moving 3D view behind them cost phones more frames than the 3D view itself.
 - New fonts: the logo and headings in the wide, bold Unbounded, and everything else in the rounded Fredoka. The title screen is easier to read over the bright wormhole: the logo has a dark edge, the tagline and the treasure count sit on dark glass, and the top and bottom of the screen are a little darker.
 - The Caverns are lighter and glow less, so the cave can be seen; a soft light goes along with the girl in dark worlds.
+- The website moved to https://fionapreroll.github.io/wormholesurfing/ and the source to https://github.com/FionaPreroll/wormholesurfing; the game's links, the apps' updates and the about page use the new addresses. Your treasures and settings in the browser stay, as the new address is on the same site. If you installed the website as an app, install it again from the new address.
 
 ### Fixed
 
