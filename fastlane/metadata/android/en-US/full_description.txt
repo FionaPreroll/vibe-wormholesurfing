@@ -1,0 +1,22 @@
+Ride a cute spaceship through a swirling wormhole, pick a warp hole, and see what waits on the other side. A chibi girl in the cockpit explores the 3D world behind the hole and opens the treasure that waits there.
+
+<b>The ride</b>
+<ul>
+<li>Steer by touch or by tilting the phone. Golden orbs give speed, blue sparks cost it.</li>
+<li>The farther you fly, the rarer the warp holes: plain ones, ones with one or two golden halos, and the rarest with a flower-shaped aura.</li>
+<li>Too slow, and the holes start to pull: the ride ends where you choose, or where the wormhole chooses.</li>
+</ul>
+
+<b>The worlds</b>
+<ul>
+<li>Eight worlds behind the holes: the Cliffs, the Lagoon, the Canyon and the Caverns, and four strange worlds behind white holes.</li>
+<li>Forty treasures in five rarities, sometimes shiny, kept in a collection you can share.</li>
+</ul>
+
+<b>Also</b>
+<ul>
+<li>Plays offline, full screen and in landscape; controllers work too.</li>
+<li>Music and sounds are generated live; every model and texture is made in code.</li>
+<li>English and German. No ads, no tracking.</li>
+<li>Export your save as a file and import it again on another device.</li>
+</ul>
