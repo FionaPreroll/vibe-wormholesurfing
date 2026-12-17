@@ -33,7 +33,7 @@ const OUTSIDE = /^(https?|mailto):/
  */
 const LATEST_BUILD =
   process.env.WORMHOLE_UPDATES_URL ??
-  'https://github.com/FionaPreroll/vibe-wormholesurfing/releases/download/desktop-latest/version.json'
+  'https://github.com/FionaPreroll/wormholesurfing/releases/download/desktop-latest/version.json'
 
 protocol.registerSchemesAsPrivileged([
   {

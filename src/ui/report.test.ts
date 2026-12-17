@@ -24,9 +24,7 @@ describe('reports', () => {
 
   it('makes an issue address short enough for GitHub and an email', () => {
     const url = issueUrl(sample())
-    expect(url.startsWith('https://github.com/FionaPreroll/vibe-wormholesurfing/issues/new?')).toBe(
-      true,
-    )
+    expect(url.startsWith('https://github.com/FionaPreroll/wormholesurfing/issues/new?')).toBe(true)
     expect(url.length).toBeLessThanOrEqual(7000)
     // The bug report form, its details filled in with the device and the latest glitches.
     const params = new URL(url).searchParams

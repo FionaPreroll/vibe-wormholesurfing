@@ -4,7 +4,7 @@ import { lazyFiles } from './tools/lazyFiles.ts'
 import { serviceWorker } from './tools/serviceWorker.ts'
 
 export default defineConfig({
-  // Relative asset URLs, so the build runs under any path, such as GitHub Pages' /vibe-wormholesurfing/.
+  // Relative asset URLs, so the build runs under any path, such as GitHub Pages' /wormholesurfing/.
   base: './',
   plugins: [preact(), lazyFiles(), serviceWorker()],
   // CI's run number for the builds CI makes, which the desktop app compares with the newest

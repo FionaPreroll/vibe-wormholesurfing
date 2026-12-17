@@ -27,8 +27,7 @@ afterEach(() => {
   delete (globalThis as { wormholeDesktop?: unknown }).wormholeDesktop
 })
 
-const FILES =
-  'https://github.com/FionaPreroll/vibe-wormholesurfing/releases/download/desktop-latest/'
+const FILES = 'https://github.com/FionaPreroll/wormholesurfing/releases/download/desktop-latest/'
 
 describe('WebAndApp', () => {
   it('in a browser tab, offers the Android app and installing', () => {

@@ -114,8 +114,7 @@ async function release(latest: unknown): Promise<{ server: Server; url: string }
 
 /** The file the app downloads to replace itself here (src/ui/desktop.ts). */
 function ownDownload(): string {
-  const files =
-    'https://github.com/FionaPreroll/vibe-wormholesurfing/releases/download/desktop-latest/'
+  const files = 'https://github.com/FionaPreroll/wormholesurfing/releases/download/desktop-latest/'
   switch (process.platform) {
     case 'win32':
       return `${files}wormhole-surfing-win-x64.exe`
@@ -222,13 +221,13 @@ test('keeps the settings when it starts again', async () => {
 test('opens links in the browser, never in its own window', async () => {
   const { app, page } = await start()
   const opened = await catchOpened(app)
-  await page.evaluate(() => window.open('https://github.com/FionaPreroll/vibe-wormholesurfing'))
+  await page.evaluate(() => window.open('https://github.com/FionaPreroll/wormholesurfing'))
   await page.evaluate(() => {
     location.href = 'mailto:someone@example.com'
   })
   await expect
     .poll(opened)
-    .toEqual(['https://github.com/FionaPreroll/vibe-wormholesurfing', 'mailto:someone@example.com'])
+    .toEqual(['https://github.com/FionaPreroll/wormholesurfing', 'mailto:someone@example.com'])
   expect(app.windows()).toHaveLength(1)
   expect(page.url()).toBe('app://wormhole/index.html')
   await app.close()
