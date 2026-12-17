@@ -4,6 +4,8 @@ All changes players can notice are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-17
+
 ### Added
 
 - A desktop app for Windows, macOS and Linux: [download it](https://github.com/FionaPreroll/wormholesurfing/releases/tag/desktop-latest) as an installer or a zip for Windows, a disk image for Macs with Apple silicon or Intel, or an AppImage or archive for Linux. It plays as the website does, draws and sounds the same on all three, takes controllers, keeps your treasures in its own folder, and opens links in your browser. It is not signed yet: on Windows choose More info, then Run anyway; on a Mac, allow it once under System Settings → Privacy & Security → Open Anyway.
